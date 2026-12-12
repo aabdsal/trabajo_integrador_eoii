@@ -1,0 +1,280 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[spanish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{xurl} % en el preámbulo
+% \usepackage{tocloft}
+% 
+% Paquetes para el diagrama y ajuste al ancho de la página
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, babel}
+
+\usepackage{listings}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.6em}
+
+% \setcounter{tocdepth}{2} % Hasta subsecciones
+% \renewcommand{\cftdotsep}{1.5} % Separación de puntos (usa \cftnodots para quitarlos)
+
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=3cm}
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[R]{EOII}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\begin{titlepage}
+    \thispagestyle{fancy}
+    \centering
+
+    \vspace*{4cm}
+
+    {\large Escola Tècnica Superior d’Enginyeria Informàtica\par}
+    {\large Universitat Politècnica de València\par}
+
+    {\Huge Sistema multiprotocolo de supervisión de un robot AGV\par}
+    {\large Grado en Informática Industrial y Robótica\par}
+
+    \vfill
+
+    \begin{flushright}
+        \large
+        Participantes:\\
+        Ali Abdelhamid\\
+        Andreu Martinez\\
+    \end{flushright}
+
+    \thispagestyle{empty}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{Integrantes y reparto del trabajo}
+
+Los integrantes somos Ali Abdelhamid y Andreu Martinez, el reparto de trabajo realizado se describe debajo.
+
+Ali Abdelhamid:
+\begin{itemize}
+	\item Desarrollo de los scripts \nolinkurl{app_mqtt_pubsub.py} y \nolinkurl{app_gateway_bridge.py}
+	\item Configuración de Ignition Gateway, creación de los tags necesarios y realización del HMI en el Designer.
+	\item Realización de la memoria de entrega.
+\end{itemize}
+
+Andreu Martinez:
+\begin{itemize}
+	\item Desarrollo de los scripts \nolinkurl{app_udp_sensor.py}, \nolinkurl{app_tcp_concurrency.py}, \nolinkurl{app_opcua_server.py} y \nolinkurl{app_opcua_client.py}
+	\item Revisión de todos los scripts para que cumpla con los requisitos del trabajo.
+\end{itemize}
+\newpage
+\section{Descripción del flujo de datos}
+
+La finalidad de este trabajo integrador es proponer una solución de mensajería que combine los distintos protocolos de comunicación vistos durante el curso. Para ello, se simula la captura de datos del sensor de un AGV, el cual envía la telemetría en formato JSON a través de UDP hacia la pasarela \nolinkurl{app_gateway_bridge.py}. De forma opcional, el sensor también puede remitir estas tramas al puerto del sistema SCADA si se especifica el argumento \nolinkurl{--scada-port}.
+
+Una vez que la trama UDP llega a \nolinkurl{app_gateway_bridge.py}, esta verifica que la información recibida sea válida y la reenvía al servidor TCP implementado en \nolinkurl{app_tcp_concurrency.py}, añadiéndole un salto de línea (\texttt{\textbackslash n}) al final para permitir la lectura delimitada trama a trama.
+
+El servidor TCP lee cada trama, comprueba que cumple con el formato JSON y devuelve una respuesta (\texttt{ACK} o \texttt{NACK}) junto con el estado evaluado del servidor (\texttt{server\_status}), que puede tomar los valores \texttt{NORMAL}, \texttt{ALARM\_HIGH\_TEMP} o \texttt{ALARM\_LOW\_BATTERY}.
+
+Tras recibir la validación del servidor TCP, la pasarela distribuye la información por dos vías:
+
+\begin{itemize}
+    \item \textbf{Publicación en MQTT:} \nolinkurl{app_gateway_bridge.py} publica la telemetría junto con el \texttt{server\_status} en el \textit{topic} \nolinkurl{planta1/celda1/robots/telemetria}. A través del \textit{broker}, el cliente suscriptor (\nolinkurl{app_mqtt_pubsub.py}) recibe los mensajes, imprime los datos del robot por consola y muestra la alerta correspondiente en caso de alarma.
+    \item \textbf{Escritura en OPC UA:} la pasarela se conecta al espacio de direcciones del servidor OPC UA en Python y actualiza las variables del nodo objeto \texttt{Robot1} (\texttt{R1Pos\_x}, \texttt{R1Pos\_y}, \texttt{Bateria}, \texttt{TempMotor} y \texttt{Estado}) con los valores recibidos por UDP.
+\end{itemize}
+
+En la Figura~\ref{fig:flujo-datos} se resume gráficamente la arquitectura y el orden de intercambio de mensajes entre los distintos componentes.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        font=\small,
+        node distance=1.6cm and 2.2cm,
+        box/.style={
+            rectangle,
+            draw=black!75,
+            thick,
+            rounded corners=3pt,
+            fill=blue!6,
+            minimum width=3.4cm,
+            minimum height=1.15cm,
+            align=center,
+            inner sep=6pt
+        },
+        extbox/.style={
+            box,
+            fill=gray!10
+        },
+        arrow/.style={
+            -{Stealth[length=2.5mm]},
+            thick,
+            draw=black!80
+        },
+        dashedarrow/.style={
+            arrow,
+            dashed,
+            draw=black!60
+        },
+        lbl/.style={
+            font=\footnotesize,
+            align=center,
+            fill=white,
+            inner sep=2pt
+        }
+    ]
+
+        % Nodos principales
+        \node[extbox] (agv) {\textbf{Sensor AGV}\\(Emisor UDP)};
+        \node[box, right=2.6cm of agv] (gw) {\textbf{Pasarela}\\\texttt{app\_gateway\_bridge.py}};
+        \node[box, above=2.0cm of gw] (tcp) {\textbf{Servidor TCP}\\\texttt{app\_tcp\_concurrency.py}};
+        \node[extbox, below=1.8cm of agv] (scada) {\textbf{SCADA}\\(Opcional)};
+
+        % Salidas tras validación TCP
+        \node[box, right=3.8cm of gw, yshift=1.3cm] (mqtt) {\textbf{Broker MQTT}\\\texttt{.../telemetria}};
+        \node[extbox, right=2.2cm of mqtt] (sub) {\textbf{Suscriptor MQTT}\\(Consola / Alarmas)};
+        \node[box, right=3.8cm of gw, yshift=-1.3cm] (opcua) {\textbf{Servidor OPC UA}\\Nodo \texttt{Robot1}};
+
+        % Conexiones UDP
+        \draw[arrow] (agv) -- node[lbl, above] {1. UDP (JSON)} (gw);
+        \draw[dashedarrow] (agv) -- node[lbl, left] {UDP opcional\\\texttt{-{}-scada-port}} (scada);
+
+        % Ida y vuelta TCP
+        \draw[arrow] ([xshift=-0.45cm]gw.north) -- node[lbl, left] {2. TCP\\JSON + \texttt{\textbackslash n}} ([xshift=-0.45cm]tcp.south);
+        \draw[arrow] ([xshift=0.45cm]tcp.south) -- node[lbl, right] {3. ACK/NACK\\+ \texttt{server\_status}} ([xshift=0.45cm]gw.north);
+
+        % Salidas MQTT y OPC UA (tras validar en TCP)
+        \draw[arrow] (gw.east) -- ++(0.6,0) |- node[lbl, near end, above] {4a. Publicación MQTT} (mqtt.west);
+        \draw[arrow] (mqtt) -- node[lbl, above] {Suscripción} (sub);
+        \draw[arrow] (gw.east) -- ++(0.6,0) |- node[lbl, near end, below] {4b. Escritura OPC UA} (opcua.west);
+
+    \end{tikzpicture}%
+    }
+    \caption{Diagrama del flujo de datos y protocolos utilizados en la arquitectura propuesta.}
+    \label{fig:flujo-datos}
+\end{figure}
+
+\newpage
+\section{Diseño del servidor TCP concurrente}
+
+El servidor TCP implementado en \nolinkurl{app_tcp_concurrency.py} sigue un modelo concurrente de un hilo por conexión y organiza su ejecución en los siguientes tipos de hilos:
+
+\begin{itemize}
+    \item \textbf{Hilo principal (\texttt{run\_application()}):} crea el \textit{socket} TCP en \texttt{127.0.0.1} y escucha en el puerto configurado. Si se activa la opción \nolinkurl{--self-test}, delega la ejecución en \texttt{test\_application()} y finaliza al completar la prueba. En modo normal, permanece en un bucle bloqueado en \texttt{tcp\_socket.accept()} esperando conexiones entrantes y lanza un nuevo hilo gestor por cada cliente conectado.
+    \item \textbf{Hilos gestores de clientes (\texttt{client\_handler\_thread()}):} atienden de forma independiente a cada cliente conectado (tanto a \nolinkurl{app_gateway_bridge.py} como a cualquier otro cliente TCP). Cada hilo lee las tramas línea a línea mediante \texttt{makefile()}, respeta el límite de iteraciones configurado, valida el JSON y calcula el estado con \texttt{evaluate\_status()}, aplica el retardo simulado y envía la respuesta mediante \texttt{send\_json()}.
+    \item \textbf{Hilos cliente de prueba (\texttt{self\_test\_client()}):} solo se lanzan en modo \nolinkurl{--self-test}. Cada hilo abre su propia conexión TCP, envía una trama JSON de prueba y almacena la respuesta recibida en su posición asignada de la lista \texttt{results}. Para cada uno de ellos, \texttt{test\_application()} acepta la conexión y crea el correspondiente hilo gestor.
+\end{itemize}
+
+Para atender a varios clientes a la vez, el servidor delega cada \textit{socket} aceptado a un hilo gestor independiente. De este modo, mientras un hilo espera datos en red o permanece pausado durante el tiempo de procesado simulado por \nolinkurl{--process-delay}, el resto de los hilos continúan atendiendo sus conexiones sin bloquear al servidor.
+
+\newpage
+\section{Topics MQTT y espacio de direcciones OPC UA utilizados}
+
+Los \textit{topics} usados para MQTT son los recomendados en el trabajo. El script \nolinkurl{app_mqtt_pubsub.py} se suscribe al \textit{topic} \nolinkurl{planta1/celda1/robots/+}, lo que le permite recibir cualquier mensaje publicado en un subtopic de un único nivel. Al mismo tiempo, para comprobar que la recepción funciona, publica en \nolinkurl{planta1/celda1/robots/telemetria} mensajes de prueba generados mediante el diccionario \texttt{telemetria\_prueba}:
+
+\begin{lstlisting}[language=Python]
+telemetria_prueba = {
+    "robot_id": "ROBOT_AGV_01",
+    "seq": random.randint(0, 100),
+    "battery": random.uniform(0.0, 100.0),
+    "temp_motor": random.uniform(40.0, 50.0),
+    "status": "IDLE",
+    "server_status": "ALARM_HIGH_TEMP"
+}
+\end{lstlisting}
+
+Por otra parte, \nolinkurl{app_gateway_bridge.py} publica en \nolinkurl{planta1/celda1/robots/telemetria} la información real recibida del sensor del AGV a través de UDP.
+
+El espacio de direcciones utilizado en OPC UA se define bajo el espacio de nombres \texttt{NAMESPACE\_URI} = \nolinkurl{urn:freeopcua:python:server} y contiene los siguientes nodos objeto:
+
+\begin{itemize}
+    \item \texttt{PlantaIndustrial}: contiene la variable \texttt{Temperatura} (tipo \texttt{Double}), en la que \nolinkurl{app_opcua_client.py} escribe la temperatura ambiente mediante el método \texttt{write\_value()}.
+    \item \texttt{Robot1}: agrupa las variables que actualiza la pasarela \nolinkurl{app_gateway_bridge.py} a partir de los datos recibidos del sensor del AGV por UDP:
+    \begin{itemize}
+        \item \texttt{R1Pos\_x} y \texttt{R1Pos\_y} (tipo \texttt{Double}): posición del AGV en los ejes $x$ e $y$.
+        \item \texttt{Bateria} (tipo \texttt{Double}): nivel actual de batería del AGV.
+        \item \texttt{TempMotor} (tipo \texttt{Double}): temperatura actual del motor del AGV.
+        \item \texttt{Estado} (tipo \texttt{String}): estado operativo del AGV. Se inicializa en \texttt{SIN\_DATOS} y alterna entre \texttt{MOVING}, \texttt{CHARGING} o \texttt{IDLE}.
+    \end{itemize}
+\end{itemize}
+
+\newpage
+\section{Configuración de Ignition paso a paso}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/como_ir_a_connections.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/inici_opcu_connect.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/iniciar_sesion.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/abrir_designer.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/tag_browser.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/hmi.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+
+\newpage
+\section{Pruebas realizadas y problemas encontrados}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=
+    \textwidth]{capts/terminal.png}
+    \caption{} \label{fig:modelo-general}
+\end{figure}
+
+\begin{itemize}
+    \item Configurar alarmas en el HMI
+    \item Problemas de tipado, JSON, dict, bytes, str
+\end{itemize}
+
+\newpage
+\section{Declaración de uso de herramientas de IA}
+
+Para la realización de este trabajo se ha utilizado la herramienta de inteligencia artificial Gemini, de Google, mediante la cuenta educativa de la UPV, la cual da acceso a los los modelos Gemini 4 Hydrogen y Gemini 4 Neon.
+
+En la parte técnica, se ha empleado principalmente para la resolución de errores surgidos durante el desarrollo (en su mayoría problemas de tipado) y como apoyo durante la implementación. Para ello se ha utilizado una configuración personalizada que evita proporcionar código literal y guía el proceso paso a paso mediante texto, facilitando el enlace de ideas y señalando posibles fallos en el código aportado. Este enfoque resulta adecuado en trabajos académicos cuyo objetivo no es únicamente producir un resultado, sino aprender.
+
+Adicionalmente, la herramienta ha servido de apoyo para mejorar la coherencia, la redacción y la conexión entre ideas y frases en la memoria, elaborada en \LaTeX{}.
+
+En definitiva, se ha utilizado como tutor y herramienta de apoyo, revisando y validando en todo momento el contenido generado.
+
+
+\end{document}%
