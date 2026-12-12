@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 14:37
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.22)  12 DEC 2026 14:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -705,9 +705,6 @@ LaTeX Warning: Label `fig:modelo-general' multiply defined.
 
 LaTeX Warning: Label `fig:modelo-general' multiply defined.
 
-
-LaTeX Warning: Label `fig:modelo-general' multiply defined.
-
 )
 \openout1 = `main.aux'.
 
@@ -879,23 +876,11 @@ File: capts/como_ir_a_connections.png Graphic file (type png)
 Package pdftex.def Info: capts/como_ir_a_connections.png  used on input line 21
 9.
 (pdftex.def)             Requested size: 426.79135pt x 770.46097pt.
-
-
-LaTeX Warning: File `capts/inici_opcu_connect.png' not found on input line 225.
-
-
-
-! Package pdftex.def Error: File `capts/inici_opcu_connect.png' not found: usin
-g draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.225 ...\textwidth]{capts/inici_opcu_connect.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
+<capts/iniciar_sesion.png, id=94, 586.19pt x 368.37625pt>
+File: capts/iniciar_sesion.png Graphic file (type png)
+<use capts/iniciar_sesion.png>
+Package pdftex.def Info: capts/iniciar_sesion.png  used on input line 225.
+(pdftex.def)             Requested size: 426.79135pt x 268.20418pt.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -916,34 +901,20 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [7 <./capts/como_ir_a_connections.png>]
-<capts/iniciar_sesion.png, id=105, 586.19pt x 368.37625pt>
-File: capts/iniciar_sesion.png Graphic file (type png)
-<use capts/iniciar_sesion.png>
-Package pdftex.def Info: capts/iniciar_sesion.png  used on input line 231.
-(pdftex.def)             Requested size: 426.79135pt x 268.20418pt.
 <capts/abrir_designer.png, id=106, 899.36pt x 728.7225pt>
 File: capts/abrir_designer.png Graphic file (type png)
 <use capts/abrir_designer.png>
-Package pdftex.def Info: capts/abrir_designer.png  used on input line 237.
+Package pdftex.def Info: capts/abrir_designer.png  used on input line 231.
 (pdftex.def)             Requested size: 426.79135pt x 345.8132pt.
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[8]
-<capts/tag_browser.png, id=112, 444.66125pt x 342.27875pt>
+<capts/tag_browser.png, id=107, 444.66125pt x 342.27875pt>
 File: capts/tag_browser.png Graphic file (type png)
 <use capts/tag_browser.png>
-Package pdftex.def Info: capts/tag_browser.png  used on input line 243.
+Package pdftex.def Info: capts/tag_browser.png  used on input line 237.
 (pdftex.def)             Requested size: 426.79135pt x 328.52118pt.
-<capts/hmi.png, id=113, 713.66624pt x 1065.9825pt>
+<capts/hmi.png, id=108, 713.66624pt x 1065.9825pt>
 File: capts/hmi.png Graphic file (type png)
 <use capts/hmi.png>
-Package pdftex.def Info: capts/hmi.png  used on input line 249.
+Package pdftex.def Info: capts/hmi.png  used on input line 243.
 (pdftex.def)             Requested size: 426.79135pt x 637.47992pt.
 
 
@@ -953,7 +924,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[9 <./capts/iniciar_sesion.png> <./capts/abrir_designer.png>]
+[8 <./capts/iniciar_sesion.png> <./capts/abrir_designer.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -961,7 +932,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[10 <./capts/tag_browser.png>]
+[9 <./capts/tag_browser.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -969,11 +940,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[11 <./capts/hmi.png>]
-<capts/terminal.png, id=134, 3019.28pt x 1698.345pt>
+[10 <./capts/hmi.png>]
+<capts/terminal.png, id=129, 3019.28pt x 1698.345pt>
 File: capts/terminal.png Graphic file (type png)
 <use capts/terminal.png>
-Package pdftex.def Info: capts/terminal.png  used on input line 259.
+Package pdftex.def Info: capts/terminal.png  used on input line 253.
 (pdftex.def)             Requested size: 426.79135pt x 240.04716pt.
 
 
@@ -983,7 +954,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[12 <./capts/terminal.png>]
+[11 <./capts/terminal.png>]
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -991,7 +962,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[13] (./main.aux
+[12] (./main.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1007,10 +978,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 5E37BA8B7A7B62687C72DFE2BCBC1093;1773.
  ) 
 Here is how much of TeX's memory you used:
- 25259 strings out of 469006
- 466839 string characters out of 5454812
+ 25227 strings out of 469006
+ 465672 string characters out of 5454812
  1039549 words of memory out of 5000000
- 53553 multiletter control sequences out of 15000+600000
+ 53523 multiletter control sequences out of 15000+600000
  640122 words of font info for 64 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  84i,11n,104p,684b,1213s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1034,10 +1005,10 @@ nts/pk/ljfour/jknappen/ec/ecrm1200.600pk> </Users/aliabdelhamid/Library/texlive
 elhamid/Library/texlive/2026basic/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm144
 0.600pk></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm
 /cmmi12.pfb>
-Output written on main.pdf (14 pages, 2596023 bytes).
+Output written on main.pdf (13 pages, 2595630 bytes).
 PDF statistics:
- 630 PDF objects out of 1000 (max. 8388607)
- 177 compressed objects within 2 object streams
- 39 named destinations out of 1000 (max. 500000)
+ 625 PDF objects out of 1000 (max. 8388607)
+ 173 compressed objects within 2 object streams
+ 37 named destinations out of 1000 (max. 500000)
  99 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -4,5 +4,5 @@
 \contentsline {section}{\numberline {3}Diseño del servidor TCP concurrente}{4}{section.3}%
 \contentsline {section}{\numberline {4}Topics MQTT y espacio de direcciones OPC UA utilizados}{5}{section.4}%
 \contentsline {section}{\numberline {5}Configuración de Ignition paso a paso}{7}{section.5}%
-\contentsline {section}{\numberline {6}Pruebas realizadas y problemas encontrados}{12}{section.6}%
-\contentsline {section}{\numberline {7}Declaración de uso de herramientas de IA}{13}{section.7}%
+\contentsline {section}{\numberline {6}Pruebas realizadas y problemas encontrados}{11}{section.6}%
+\contentsline {section}{\numberline {7}Declaración de uso de herramientas de IA}{12}{section.7}%
