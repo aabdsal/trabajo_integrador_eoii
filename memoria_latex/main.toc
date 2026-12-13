@@ -3,6 +3,10 @@
 \contentsline {section}{\numberline {2}Descripción del flujo de datos}{3}{section.2}%
 \contentsline {section}{\numberline {3}Diseño del servidor TCP concurrente}{4}{section.3}%
 \contentsline {section}{\numberline {4}Topics MQTT y espacio de direcciones OPC UA utilizados}{5}{section.4}%
-\contentsline {section}{\numberline {5}Configuración de Ignition paso a paso}{7}{section.5}%
-\contentsline {section}{\numberline {6}Pruebas realizadas y problemas encontrados}{11}{section.6}%
+\contentsline {section}{\numberline {5}Configuración de Ignition paso a paso}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Conexión OPC UA en el Gateway e inicio en Designer}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Importación de tags y diseño del HMI}{7}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Pruebas realizadas y problemas encontrados}{10}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Pruebas de integración realizadas}{10}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Problemas encontrados y soluciones aplicadas}{11}{subsection.6.2}%
 \contentsline {section}{\numberline {7}Declaración de uso de herramientas de IA}{12}{section.7}%
